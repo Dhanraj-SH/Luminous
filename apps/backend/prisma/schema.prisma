@@ -63,6 +63,11 @@ model AvatarVideo {
   width           Int
   height          Int
   status          AvatarVideoStatus       @default(Pending)
+  generatedFrame  String?
+  lumaImageId     String?
+  lumaVideoId     String?
+  videoUrl        String?
+  failureReason   String?
   avatarVideoRef  AvatarVideoReference[]
   user            User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt       DateTime                @default(now())
